@@ -40,7 +40,7 @@ function topKFrequent(nums: number[], k: number): number[] {
     }
 
     return result;
-}
+};
 
 console.log(
     `nums = [1,2,2,3,3,3], k = 2`,
