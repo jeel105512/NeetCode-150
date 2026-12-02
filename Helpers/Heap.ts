@@ -196,23 +196,23 @@ export class Heap<T> {
 
     constructor(compare: Comparator<T>) {
         this.compare = compare;
-    }
+    };
 
     private getParentIndex(i: number): number {
         return Math.floor((i - 1) / 2);
-    }
+    };
 
     private getLeftChildIndex(i: number): number {
         return 2 * i + 1;
-    }
+    };
 
     private getRightChildIndex(i: number): number {
         return 2 * i + 2;
-    }
+    };
 
     private swap(i: number, j: number): void {
         [this.heap[i], this.heap[j]] = [this.heap[j], this.heap[i]];
-    }
+    };
 
     private bubbleUp(index: number): void {
         while (index > 0) {
@@ -223,7 +223,7 @@ export class Heap<T> {
             this.swap(index, parentIndex);
             index = parentIndex;
         }
-    }
+    };
 
     private bubbleDown(index: number): void {
         const size = this.heap.length;
@@ -254,23 +254,23 @@ export class Heap<T> {
             this.swap(index, targetIndex);
             index = targetIndex;
         }
-    }
+    };
 
     // Returns the number of elements in the heap | O(1)
     public size(): number {
         return this.heap.length;
-    }
+    };
 
     // Returns the top element without removing it | O(1)
     public peek(): T | null {
         return this.heap.length === 0 ? null : this.heap[0];
-    }
+    };
 
     // Inserts a new value into the heap | O(log n)
     public insert(value: T): void {
         this.heap.push(value);
         this.bubbleUp(this.heap.length - 1);
-    }
+    };
 
     // Removes and returns the top element | O(log n)
     public poll(): T | null {
@@ -282,7 +282,7 @@ export class Heap<T> {
         this.bubbleDown(0);
 
         return top;
-    }
+    };
 }
 
 export class MinHeap extends Heap<number> {
