@@ -28,7 +28,7 @@ function isPalindrome(s: string): boolean {
     let left: number = 0;
     let right: number = str.length - 1;
 
-    while (left <= right) {
+    while (left < right) {
         const leftCharacter: string = str[left];
         const rightCharacter: string = str[right];
 
